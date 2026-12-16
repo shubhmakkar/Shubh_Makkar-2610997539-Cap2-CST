@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grading System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      padding: 40px 15px;
+    }
+    .box {
+      width: 100%;
+      max-width: 420px;
+      padding: 25px;
+      background-color: #fff;
+      border: 1px solid #d5dbe3;
+      border-radius: 8px;
+    }
+    h1 {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #1b2e5a;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #aab4c2;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #1b2e5a;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2f6f9f;
+    }
+    #result {
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+    .error {
+      color: #c0392b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <!-- Task 1: Heading -->
+    <h1>Student Grading System</h1>
+
+    <!-- Task 2: Text field for name -->
+    <label for="studentName">Student Name</label>
+    <input type="text" id="studentName" placeholder="Enter student name">
+
+    <!-- Task 3: Number field for marks -->
+    <label for="studentMarks">Marks (out of 100)</label>
+    <input type="number" id="studentMarks" placeholder="Enter marks">
+
+    <!-- Task 4: Button -->
+    <button type="button" onclick="calculateGrade()">Calculate Grade</button>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- Task 5: JavaScript inside the script tag -->
+  <script>
+    function calculateGrade() {
+      // Task 6: Variables to store name and marks
+      var name = document.getElementById("studentName").value.trim();
+      var marks = document.getElementById("studentMarks").value;
+      var grade;
+      var result = document.getElementById("result");
+
+      if (name === "") {
+        result.innerHTML = '<p class="error">Please enter the student name.</p>';
+        return;
+      }
+
+      // Task 8: Validate marks (0 to 100)
+      if (marks === "" || isNaN(marks) || marks < 0 || marks > 100) {
+        result.innerHTML = '<p class="error">Invalid marks! Please enter marks between 0 and 100.</p>';
+        return;
+      }
+
+      marks = Number(marks);
+
+      // Task 7: if-else-if-else to find the grade
+      if (marks >= 90) {
+        grade = "A+";
+      } else if (marks >= 80) {
+        grade = "A";
+      } else if (marks >= 70) {
+        grade = "B";
+      } else if (marks >= 60) {
+        grade = "C";
+      } else if (marks >= 40) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      // Task 9: Display name, marks and grade on the webpage
+      result.innerHTML =
+        "<p><strong>Student Name:</strong> " + name + "</p>" +
+        "<p><strong>Marks:</strong> " + marks + "</p>" +
+        "<p><strong>Grade:</strong> " + grade + "</p>";
+    }
+  </script>
+
+</body>
+</html>
